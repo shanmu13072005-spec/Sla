@@ -1,0 +1,44 @@
+package Project;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class SeleniumProject {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+		
+		
+		WebDriver driver = new ChromeDriver();
+		String Url = "https://practicetestautomation.com/practice-test-login/";
+		driver.get(Url);
+		
+		WebElement username=driver.findElement(By.id("username"));
+		username.sendKeys("student");
+		
+		WebElement password=driver.findElement(By.id("password"));
+		password.sendKeys("Password123");
+		
+		WebElement submit=driver.findElement(By.id("submit"));
+		submit.click();
+		
+		WebElement head=driver.findElement(By.cssSelector("h1.post-title"));
+		System.out.println(head.getText());
+		
+		WebElement logout=driver.findElement(By.xpath("//a[text()='Log out']"));
+		logout.click();
+		
+		WebElement test=driver.findElement(By.xpath("//h2[text()=\"Test login\"]"));
+	    String text=test.getText();
+	    if(text.contains("Test login")) {
+	    	System.out.println("Logout successfully");
+	    }else {
+	    	System.out.println("Logout failed");
+	    }
+			
+
+	}
+
+}
